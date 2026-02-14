@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ tournament.name }}</h2>
+<p>{{ tournament.description }}</p>
+<h3>Bracket</h3>
+<ul>
+  {% for m in matches %}
+    <li>Round {{ m.round_number }} / Match {{ m.slot_number }}: {{ m.participant_a_id }} vs {{ m.participant_b_id }} | {{ m.score_a }}-{{ m.score_b }} ({{ m.status }})</li>
+  {% else %}
+    <li>No matches generated yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

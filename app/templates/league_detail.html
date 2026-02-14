@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ league.name }}</h2>
+<p>{{ league.description }}</p>
+<h3>Tournaments</h3>
+<ul>
+  {% for t in tournaments %}
+    <li><a href="/leagues/{{ league.id }}/tournaments/{{ t.id }}">{{ t.name }}</a> ({{ t.status }})</li>
+  {% else %}
+    <li>No tournaments.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
